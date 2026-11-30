@@ -29,9 +29,9 @@ configs that can't be put into $HOME can be found under [.dots/conf](/.dots/conf
 ## todo
 
 - [ ] switch to Wayland probably
-  - [ ] ~~Eww~~ Quickshell (e.g. Noctalia)
+  - [x] ~~Eww~~ Quickshell (e.g. Noctalia) / Waybar
   - [ ] [Sway wiki][sw]
-  - [ ] Niri
+  - [x] Niri
 - [ ] better dm than greetd-tuigreet
   - [ ] SDDM (with theme)
   - [ ] greetd-qtgreet

@@ -1,6 +1,6 @@
 #!/bin/bash
-/etc/greetd/tty-color chalk
+/etc/greetd/tty-color materia
 setfont "$(grep -ioP '^FONT=\K.+' /etc/vconsole.conf)"
 sleep 0.2
 # agreety --cmd $SHELL
-tuigreet -t --time-format '%a, %d %b %Y - %I:%M:%S%P' -r --remember-user-session --asterisks -g 'haiiii :3' -c $SHELL
+tuigreet -t --time-format '%a, %d %b %Y - %I:%M:%S%P' -r --remember-user-session --no-xsession-wrapper --asterisks -g 'haiiii :3' -c $SHELL

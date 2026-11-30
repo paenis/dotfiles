@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+
+niri msg --json event-stream \
+    | jq --unbuffered -r '.ScreenshotCaptured.path // empty' \
+    | while read -r f; do
+        [[ -f $f ]] || continue
+
+        orig=$(sha256sum < "$f")
+        oxipng -s -a -o1 -q "$f"
+
+        # only swap the clipboard if it hasn't changed since the screenshot was taken
+        if [[ $(wl-paste -t image/png 2>/dev/null | sha256sum) == "$orig" ]]; then
+            wl-copy -t image/png < "$f"
+        fi
+
+        # recompress at a higher level in the background (low priority)
+        nice -n19 ionice -c3 oxipng -s -a -o5 -q "$f"
+    done

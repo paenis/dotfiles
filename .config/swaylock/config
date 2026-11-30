@@ -1,0 +1,4 @@
+# i3lock's default was a plain screen; keep it simple and match the bar background.
+color=282a2e
+show-failed-attempts
+ignore-empty-password
